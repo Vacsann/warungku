@@ -1,0 +1,122 @@
+/* ---------- Font ---------- */
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("../fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 700; src: url("../fonts/poppins-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
+/* ---------- Warna dan ukuran dasar ---------- */
+:root {
+  --biru: #2F5C9E;
+  --biru-muda: #DCE6F5;
+  --hijau: #2E7D32;
+  --hijau-muda: #E3F1E1;
+  --oranye: #E07B00;
+  --oranye-muda: #FFF0DC;
+  --merah: #C62828;
+  --abu: #EEEEEE;
+  --latar: #F5F7FA;
+  --teks: #1F2937;
+  --teks-redup: #6B7280;
+  --garis: #D9DEE5;
+  --font-judul: "Poppins", "Segoe UI", Arial, sans-serif;
+  --font-isi: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--latar); color: var(--teks); font-family: var(--font-isi); font-size: 15px; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-judul); margin: 0; color: var(--teks); }
+a { color: var(--biru); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Navbar ---------- */
+.navbar { background: var(--biru); color: #fff; display: flex; align-items: center; gap: 24px; padding: 0 28px; height: 64px; }
+.navbar .merek { font-family: var(--font-judul); font-weight: 700; font-size: 22px; color: #fff; }
+.navbar .menu { display: flex; gap: 8px; flex: 1; }
+.navbar .menu a { color: #fff; padding: 7px 14px; border: 2px solid rgba(255, 255, 255, .85); border-radius: 8px; font-weight: 600; font-size: 14px; }
+.navbar .menu a:hover { background: rgba(255, 255, 255, .15); text-decoration: none; }
+.navbar .menu a.aktif { background: #fff; color: var(--biru); }
+.navbar .pengguna { font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.navbar .pengguna button { background: none; border: none; color: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+
+.kontainer { max-width: 1140px; margin: 0 auto; padding: 28px; }
+.judul-halaman { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 16px; }
+.judul-halaman h1 { font-size: 24px; }
+
+/* ---------- Tombol ---------- */
+.tombol { font-family: var(--font-isi); font-weight: 600; font-size: 14px; border: 2px solid transparent; border-radius: 8px; padding: 8px 16px; cursor: pointer; background: #fff; }
+.tombol:disabled { opacity: .5; cursor: not-allowed; }
+.tombol-utama { background: var(--biru); color: #fff; }
+.tombol-simpan { background: var(--hijau-muda); border-color: var(--hijau); color: #1B5E20; }
+.tombol-edit { background: var(--oranye-muda); border-color: var(--oranye); color: #9A5400; padding: 4px 14px; }
+.tombol-hapus { background: #FDECEA; border-color: var(--merah); color: var(--merah); padding: 4px 14px; }
+.tombol-biasa { background: var(--biru-muda); border-color: var(--biru); color: var(--biru); }
+.tombol-lebar { width: 100%; padding: 11px; font-size: 15px; }
+
+/* ---------- Kartu, tabel, form ---------- */
+.kartu { background: #fff; border: 1px solid var(--garis); border-radius: 10px; padding: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 22px; }
+.grid-produk { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.dua-kolom { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; align-items: start; }
+.statistik { border: 2px solid var(--biru); background: #F7F9FD; }
+.statistik .label { color: var(--teks-redup); font-size: 14px; }
+.statistik .nilai { font-family: var(--font-judul); font-weight: 700; font-size: 28px; color: var(--biru); margin-top: 6px; }
+.statistik.peringatan { border-color: var(--oranye); background: #FFFAF2; }
+.statistik.peringatan .nilai { color: var(--oranye); }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--garis); font-size: 14px; }
+th { background: var(--abu); font-weight: 600; }
+.tabel-bungkus { border: 1px solid var(--garis); border-radius: 10px; overflow: hidden; }
+td.aksi { display: flex; gap: 8px; }
+.kosong { text-align: center; color: var(--teks-redup); padding: 28px; }
+
+.pencarian { width: 260px; padding: 9px 12px; border: 2px solid #8A8F98; border-radius: 8px; font: inherit; }
+label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+input, select { width: 100%; padding: 10px 12px; border: 2px solid #8A8F98; border-radius: 8px; font: inherit; background: #fff; }
+input:focus, select:focus { outline: none; border-color: var(--biru); }
+
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.badge-pending { background: #EEEEEE; color: #444; }
+.badge-diproses { background: var(--oranye-muda); color: #9A5400; }
+.badge-selesai { background: var(--hijau-muda); color: #1B5E20; }
+.badge-kategori { background: var(--biru-muda); color: var(--biru); }
+.stok-sedikit { color: var(--oranye); font-weight: 600; }
+
+/* ---------- Produk terlaris (batang) ---------- */
+.baris-batang { display: grid; grid-template-columns: 150px 1fr 24px; gap: 10px; align-items: center; margin-top: 14px; font-size: 14px; }
+.batang { height: 22px; background: var(--biru); border-radius: 3px; }
+
+/* ---------- Halaman login dan register ---------- */
+.halaman-masuk { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.kotak-masuk { width: 100%; max-width: 420px; background: #fff; border: 2px solid #222; border-radius: 4px; overflow: hidden; }
+.kotak-masuk .kepala { background: var(--biru); color: #fff; font-family: var(--font-judul); font-weight: 700; font-size: 22px; padding: 16px 24px; }
+.kotak-masuk .badan { padding: 8px 28px 28px; }
+.kotak-masuk h1 { text-align: center; font-size: 22px; margin: 18px 0 4px; }
+.kotak-masuk .tautan-bawah { text-align: center; margin-top: 18px; font-size: 14px; }
+.catatan { text-align: center; color: var(--teks-redup); font-size: 13px; font-style: italic; margin-top: 14px; }
+.galat { background: #FDECEA; color: var(--merah); border: 1px solid var(--merah); border-radius: 8px; padding: 9px 12px; margin-top: 14px; font-size: 14px; }
+
+/* ---------- Pesanan ---------- */
+.ringkasan { border: 2px solid #222; background: #FAFAFA; border-radius: 4px; padding: 16px; }
+.ringkasan h3 { font-size: 16px; margin-bottom: 10px; }
+.baris-ringkasan { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+.total-ringkasan { display: flex; justify-content: space-between; border-top: 2px solid #222; margin-top: 12px; padding: 12px 0; font-family: var(--font-judul); font-weight: 700; }
+.tombol-hapus-kecil { background: none; border: none; color: var(--merah); cursor: pointer; font-size: 12px; margin-left: 6px; }
+
+/* ---------- Modal dan pemberitahuan ---------- */
+#lapisan-modal:empty { display: none; }
+#lapisan-modal { position: fixed; inset: 0; background: rgba(17, 24, 39, .45); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 20px; }
+.modal { background: #fff; border-radius: 12px; width: 100%; max-width: 480px; max-height: 90vh; overflow: auto; padding: 22px 24px; }
+.modal h2 { font-size: 19px; margin-bottom: 4px; }
+.modal .tombol-modal { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+#pemberitahuan { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
+.toast { background: #1F2937; color: #fff; padding: 11px 16px; border-radius: 8px; font-size: 14px; }
+.toast.sukses { background: var(--hijau); }
+.toast.gagal { background: var(--merah); }
+
+@media (max-width: 800px) {
+  .navbar { flex-wrap: wrap; height: auto; padding: 12px 16px; }
+  .grid-3, .dua-kolom { grid-template-columns: 1fr; }
+  .tabel-bungkus { overflow-x: auto; }
+}
