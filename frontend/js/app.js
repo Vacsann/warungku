@@ -6,11 +6,13 @@ const MENU_ADMIN = [
   ["#/pelanggan", "Pelanggan"],
   ["#/pesanan", "Pesanan"],
   ["#/laporan", "Laporan"],
+  ["#/profil", "Profil Tim"],
 ];
 const MENU_PELANGGAN = [
   ["#/katalog", "Katalog"],
   ["#/buat-pesanan", "Buat Pesanan"],
   ["#/pesanan", "Riwayat Pesanan"],
+  ["#/profil", "Profil Tim"],
 ];
 
 // keranjang disimpan di memori selama halaman belum di-refresh
@@ -127,6 +129,7 @@ function tampilLogin() {
         </form>
         <p class="tautan-bawah">Belum punya akun? <a href="#/register">Daftar di sini</a></p>
         <p class="catatan">Admin → Dashboard pengelola<br>Pelanggan → Katalog produk</p>
+        <p class="tautan-bawah"><a href="#/profil">Lihat Profil Tim Pengembang</a></p>
       </div>
     </div></div>`;
 
@@ -626,11 +629,89 @@ async function tampilLaporan() {
   }
 }
 
+
+/* ------------------------- profil anggota (Tugas 12) ------------------------- */
+
+function tampilProfilAnggota() {
+  const anggota = [
+    {
+      inisial: "SN",
+      warna: "#2F5C9E",
+      nama: "Salsabilla Nurul Hassanah",
+      nim: "103112430256",
+      kontribusi: ["Perancangan frontend & wireframe", "Dokumentasi dan presentasi"],
+    },
+    {
+      inisial: "IS",
+      warna: "#2E7D32",
+      nama: "Muhammad Ihsan Sinaga",
+      nim: "103112430219",
+      kontribusi: ["Backend Flask & API REST", "Integrasi data hardcoded"],
+    },
+    {
+      inisial: "RP",
+      warna: "#E07B00",
+      nama: "Rafly Adinata Prayoga",
+      nim: "103112430235",
+      kontribusi: ["Arsitektur cloud & deployment", "Load balancing & scaling"],
+    },
+    {
+      inisial: "AM",
+      warna: "#6A1B9A",
+      nama: "M. Afriza Marantika",
+      nim: "103112403271",
+      kontribusi: ["Subnetting & jaringan", "Pengujian dan dokumentasi"],
+    },
+  ];
+
+  const kartu = anggota.map((a) => `
+    <article class="kartu" style="text-align:center">
+      <div style="width:72px;height:72px;border-radius:50%;background:${a.warna};color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-family:Poppins,sans-serif">${a.inisial}</div>
+      <h2 style="font-size:16px;margin-bottom:4px">${esc(a.nama)}</h2>
+      <p style="color:var(--teks-redup);font-size:13px;margin-bottom:6px">NIM: ${esc(a.nim)}</p>
+      <span class="badge badge-pending" style="margin-bottom:12px">Anggota Kelompok</span>
+      <ul style="list-style:none;text-align:left;font-size:13px;color:var(--teks-redup);border-top:1px solid var(--garis);padding-top:10px;margin-top:8px">
+        ${a.kontribusi.map((k) => `<li style="padding:3px 0 3px 12px;position:relative"><span style="position:absolute;left:0;color:var(--biru)">•</span>${esc(k)}</li>`).join("")}
+      </ul>
+    </article>`).join("");
+
+  const sesi = ambilSesi();
+  const isi = `
+    <div class="judul-halaman">
+      <h1>Profil Anggota Kelompok</h1>
+      <p style="color:var(--teks-redup);font-size:14px;margin-top:4px">Kelompok <strong>Bobo Ciang</strong> — Kelas IF-12-07 | Komputasi Awan dan Terdistribusi</p>
+    </div>
+    <div class="grid-3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px">
+      ${kartu}
+    </div>
+    <div class="kartu" style="border-left:4px solid var(--biru)">
+      <h2 style="font-size:16px;color:var(--biru);margin-bottom:8px">Tentang Proyek WarungKu</h2>
+      <p style="font-size:14px;color:var(--teks-redup);line-height:1.55">
+        WarungKu adalah aplikasi web pemesanan dan pengelolaan stok untuk UMKM kuliner.
+        Frontend (HTML/CSS/JS) dan backend (Python Flask) dengan data hardcoded (JSON/dict), tanpa database.
+        Rangkaian tugas: perancangan (Tugas 9), arsitektur cloud (Tugas 10), IaaS (Tugas 11), dan deploy frontend ke PaaS Vercel (Tugas 12).
+      </p>
+    </div>
+    ${sesi ? "" : `<p class="tautan-bawah" style="margin-top:18px"><a href="#/login">Kembali ke Login</a></p>`}`;
+
+  if (sesi) {
+    kerangka(isi);
+  } else {
+    app.innerHTML = `
+      <header class="navbar">
+        <span class="merek">WarungKu</span>
+        <nav class="menu"><a href="#/profil" class="aktif">Profil Tim</a><a href="#/login">Login</a></nav>
+      </header>
+      <main class="kontainer">${isi}</main>`;
+  }
+}
+
 /* ------------------------- router ------------------------- */
 
 const RUTE = {
   "#/login": { tampil: tampilLogin, publik: true },
   "#/register": { tampil: tampilRegister, publik: true },
+  "#/profil": { tampil: tampilProfilAnggota, publik: true },
   "#/dashboard": { tampil: tampilDashboard, peran: "admin" },
   "#/katalog": { tampil: tampilKatalog },
   "#/produk": { tampil: tampilProduk, peran: "admin" },
@@ -643,14 +724,22 @@ const RUTE = {
 function arahkan() {
   tutupModal();
   const sesi = ambilSesi();
-  const rute = RUTE[location.hash];
+  const hash = location.hash.split("?")[0] || "";
+  const rute = RUTE[hash];
   if (!rute) {
     location.hash = sesi ? halamanAwal(sesi.user) : "#/login";
     return;
   }
   if (!rute.publik && !sesi) { location.hash = "#/login"; return; }
-  if (rute.publik && sesi) { location.hash = halamanAwal(sesi.user); return; }
-  if (rute.peran && sesi.user.role !== rute.peran) { location.hash = halamanAwal(sesi.user); return; }
+  // Login/Register saja yang dialihkan jika sudah masuk; halaman publik lain (profil) tetap boleh dibuka
+  if ((hash === "#/login" || hash === "#/register") && sesi) {
+    location.hash = halamanAwal(sesi.user);
+    return;
+  }
+  if (rute.peran && (!sesi || sesi.user.role !== rute.peran)) {
+    location.hash = sesi ? halamanAwal(sesi.user) : "#/login";
+    return;
+  }
   rute.tampil();
 }
 
