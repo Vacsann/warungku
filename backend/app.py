@@ -1,14 +1,30 @@
 from datetime import date
 from functools import wraps
+import os
 import secrets
 
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 
+# --- Config (Twelve-Factor: Config) ---
+# Nilai diambil dari environment variable; fallback hanya untuk development lokal.
+# Jangan hardcode host/port/secret di kode produksi.
+APP_HOST = os.environ.get("WARUNGKU_HOST", "0.0.0.0")
+APP_PORT = int(os.environ.get("WARUNGKU_PORT", "5000"))
+APP_DEBUG = os.environ.get("WARUNGKU_DEBUG", "false").lower() in ("1", "true", "yes")
+CORS_ORIGINS = os.environ.get("WARUNGKU_CORS_ORIGINS", "*")
+BATAS_STOK_MENIPIS = int(os.environ.get("WARUNGKU_STOK_MENIPIS", "10"))
+
+if CORS_ORIGINS.strip() == "*":
+    CORS(app)
+else:
+    origins = [o.strip() for o in CORS_ORIGINS.split(",") if o.strip()]
+    CORS(app, resources={r"/api/*": {"origins": origins}})
+
 HARI_INI = date.today().isoformat()
-BATAS_STOK_MENIPIS = 10
 
 # ---------------------------------------------------------------
 # Data hardcoded (tanpa database). Semua data hidup di memori dan
@@ -439,4 +455,5 @@ def cek_kesehatan():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    # Host, port, dan debug dikonfigurasi lewat environment (bukan hardcode).
+    app.run(host=APP_HOST, port=APP_PORT, debug=APP_DEBUG)
